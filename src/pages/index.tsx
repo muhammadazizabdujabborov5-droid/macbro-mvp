@@ -1,5 +1,3 @@
-'use client'
-
 import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { supabase } from '../lib/supabaseClient'
@@ -24,7 +22,7 @@ export default function Home() {
   }, [])
 
   return (
-    <main style={{ padding: "40px 20px", maxWidth: "1200px", margin: "0 auto" }}>
+    <main style={{ padding: "40px", maxWidth: "1200px", margin: "0 auto" }}>
       <h1 style={{ fontSize: "28px", fontWeight: 600, marginBottom: "30px" }}>
         MacBro — Гаджеты и рассрочка
       </h1>
@@ -32,7 +30,7 @@ export default function Home() {
       <div
         style={{
           display: "grid",
-          gap: "32px",
+          gap: "30px",
           gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
         }}
       >
@@ -43,17 +41,7 @@ export default function Home() {
               borderRadius: "16px",
               overflow: "hidden",
               background: "#fff",
-              boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
-              transition: "all 0.25s ease",
-              cursor: "pointer",
-            }}
-            onMouseEnter={e => {
-              e.currentTarget.style.transform = "translateY(-6px)"
-              e.currentTarget.style.boxShadow = "0 8px 28px rgba(0,0,0,0.12)"
-            }}
-            onMouseLeave={e => {
-              e.currentTarget.style.transform = "translateY(0)"
-              e.currentTarget.style.boxShadow = "0 4px 20px rgba(0,0,0,0.06)"
+              boxShadow: "0 2px 12px rgba(0,0,0,0.08)",
             }}
           >
             {p.image_url && (
@@ -69,25 +57,32 @@ export default function Home() {
             )}
             <div style={{ padding: "18px" }}>
               <h3 style={{ fontSize: "18px", marginBottom: "8px" }}>{p.title}</h3>
-              <div style={{ fontSize: "16px", opacity: 0.8, marginBottom: "16px" }}>
-                {typeof window !== 'undefined' && new Intl.NumberFormat("uz-UZ").format(p.price_uzs)} soʻm
+              <div style={{ fontSize: "16px", opacity: 0.8, marginBottom: "12px" }}>
+                {new Intl.NumberFormat("uz-UZ").format(p.price_uzs)} soʻm
               </div>
-              <Link href={`/product/${p.id}`}>
-                <button
-                  style={{
-                    width: "100%",
-                    padding: "12px",
+              <div style={{ display: "flex", gap: "10px" }}>
+                <Link href={`/product/${p.id}`}>
+                  <button style={{
+                    flex: 1,
+                    padding: "10px",
                     border: "none",
                     borderRadius: "8px",
                     background: "#000",
                     color: "#fff",
-                    fontSize: "15px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Подробнее
-                </button>
-              </Link>
+                    cursor: "pointer"
+                  }}>Подробнее</button>
+                </Link>
+                <Link href={`/product/${p.id}`}>
+                  <button style={{
+                    flex: 1,
+                    padding: "10px",
+                    border: "1px solid #000",
+                    borderRadius: "8px",
+                    background: "#fff",
+                    cursor: "pointer"
+                  }}>Рассрочка</button>
+                </Link>
+              </div>
             </div>
           </div>
         ))}

@@ -1,8 +1,10 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactStrictMode: true,
+  output: 'export', // статический экспорт в папку /out
+  images: {
+    unoptimized: true, // чтобы next/image не требовал image-оптимизатор
+  },
 };
 
 export default nextConfig;
